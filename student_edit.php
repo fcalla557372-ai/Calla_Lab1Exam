@@ -1,65 +1,35 @@
 <?php
-include "../db.php";
-
-$id  = $_GET['id'];
-$get = mysqli_query($conn, "SELECT * FROM clients WHERE client_id = $id");
-$client = mysqli_fetch_assoc($get);
-
-$message = "";
-
-if (isset($_POST['update'])) {
-    $ID_NUMBER = $_POST['ID_NUMBER'];
-    $NAME = $_POST['NAME'];
-  $EMAIL     = $_POST['EMAIL'];
-  $COURSE     = $_POST['COURSE'];
-
-  if ($full_name == "" || $email == "") {
-    $message = "Name and Email are required!";
-  } else {
-    $sql = "UPDATE students
-            SET ID_NUMBER='$ID_NUMBER', NAME='$NAME', EMAIL='$EMAIL', COURSE='$COURSE'
-            WHERE ID_NUMBER=$ID_NUMBER";
-    mysqli_query($conn, $sql);
-    header("Location: students_list.php");
-    exit;
-  }
+session_start();
+if (!isset($_SESSION['username'])) { header("Location: login.php"); exit(); }
+include "db.php";
+$ID_NUMBER = mysqli_real_escape_string($conn, $_GET['ID_NUMBER']);
+$res = mysqli_query($conn, "SELECT * FROM students WHERE ID_NUMBER='$ID_NUMBER'");
+$user = mysqli_fetch_assoc($res);
+if (isset($_POST['submit'])) {
+    $NAME = mysqli_real_escape_string($conn, $_POST['NAME']);
+    $EMAIL = mysqli_real_escape_string($conn, $_POST['EMAIL']);
+    $COURSE = mysqli_real_escape_string($conn, $_POST['COURSE']);
+    mysqli_query($conn, "UPDATE students SET name='$NAME', email='$EMAIL', course='$COURSE' WHERE ID_NUMBER='$ID_NUMBER'");
+    header("Location: index.php"); exit();
 }
 ?>
-<!doctype html>
+<!DOCTYPE html>
 <html>
-<head>
-  <meta charset="utf-8">
-  <title>Edit Client</title>
-  <link rel="stylesheet" href="../style.css">
-</head>
+<head><title>Edit Student</title><link rel="stylesheet" href="style.css"></head>
 <body>
-<div class="wrapper">
-  <?php include "../nav.php"; ?>
-
-  <div class="page-bar">
-    <h2>Edit Client</h2>
-    <a href="students_list.php" class="btn btn-sm" style="background:#f0f2f5;color:#555;">← Back to Clients</a>
-  </div>
-
-  <?php if ($message) { ?>
-    <div class="alert alert-error"><?php echo $message; ?></div>
-  <?php } ?>
-
-  <form method="post">
-    <label>ID_NUMBER <span style="color:#e74c3c;">*</span></label>
-    <input type="number" name="ID_NUMBER" value="<?php echo htmlspecialchars($students['ID_NUMBER']); ?>">
-
-    <label>NAME <span style="color:#e74c3c;">*</span></label>
-    <<input type="text" name="full_name" value="<?php echo htmlspecialchars($students['NAME']); ?>">
-
-    <label>EMAIL</label>
-    <input type="email" name="email" value="<?php echo htmlspecialchars($students['EMAIL']); ?>">
-
-    <label>COURSE</label>
-    <nput type="text" name="course" value="<?php echo htmlspecialchars($students['COURSE']); ?>">
-
-    <button type="submit" name="update">UPDATE STUDENT</button>
-  </form>
-</div>
+    <div class="card card-form">
+        <h2>Edit Student</h2>
+        <form method="POST">
+            <label class="form-label">Student ID (Read Only)</label>
+            <input type="text" class="form-control" value="<?php echo $user['ID_NUMBER']; ?>" readonly>
+            <input type="text" name="NAME" class="form-control" value="<?php echo $user['NAME']; ?>" required>
+            <input type="email" name="EMAIL" class="form-control" value="<?php echo $user['EMAIL']; ?>" required>
+            <input type="text" name="COURSE" class="form-control" value="<?php echo $user['COURSE']; ?>" required>
+            <div class="d-flex mt-3">
+                <button type="submit" name="submit" class="btn btn-primary">Update</button>
+                <a href="index.php" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
 </body>
 </html>

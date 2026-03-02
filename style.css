@@ -1,0 +1,135 @@
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f4f7f6;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 900px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.card-login {
+    width: 350px;
+    margin-top: 100px;
+}
+
+.card-form {
+    width: 500px;
+}
+
+.card-table {
+    padding: 0;
+    overflow: hidden;
+}
+
+h2 { color: #333; margin: 0; }
+
+.header-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #007bff;
+    padding-bottom: 12px;
+}
+
+.add-btn-wrapper {
+    margin-bottom: 16px;
+}
+
+.error-text {
+    color: red;
+}
+
+.student-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.student-table thead {
+    background-color: #007bff;
+    color: white;
+}
+
+.student-table th {
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.student-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid #e9ecef;
+    font-size: 14px;
+    color: #333;
+}
+
+.student-table tbody tr:hover {
+    background-color: #f8f9ff;
+}
+
+.student-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.action-cell {
+    white-space: nowrap;
+}
+
+.no-records {
+    text-align: center;
+    color: #888;
+    padding: 30px;
+}
+
+.form-control {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 14px;
+}
+
+.btn-sm {
+    padding: 6px 12px;
+    font-size: 13px;
+    margin-left: 4px;
+}
+
+.btn-full { width: 100%; box-sizing: border-box; }
+
+.btn-primary  { background-color: #007bff; color: white; }
+.btn-primary:hover  { background-color: #0069d9; }
+.btn-danger   { background-color: #d90016; color: white; }
+.btn-danger:hover   { background-color: #b0001a; }
+.btn-secondary { background-color: #6c757d; color: white; }
+.btn-secondary:hover { background-color: #5a6268; }
+
+.d-flex     { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.text-end   { text-align: right; }
+.text-center { text-align: center; }
+.mt-3       { margin-top: 15px; }
